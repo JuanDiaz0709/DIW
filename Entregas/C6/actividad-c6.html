@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad C6 — Optimiza y sirve tus imágenes</title>
+</head>
+<body>
+    <h1>Actividad C6 — Optimiza y sirve tus imágenes</h1>
+
+    <p>Fotografía original: <code>03-esports-matheus-bertelli.jpg</code> (520.786 bytes, JPEG 1600 × 2400).</p>
+    <p>Versión comprimida a igual resolución: <code>esports-matheus-bertelli-1600.webp</code> (225.946 bytes, WebP 1600 × 2400).</p>
+    <p><strong>Porcentaje de ahorro: 56,61 %</strong> — calculado como (1 − 225.946 / 520.786) × 100.</p>
+
+    <h2>Imagen con srcset (3 tamaños)</h2>
+    <img src="esports-matheus-bertelli-1600.webp"
+         srcset="esports-matheus-bertelli-640.webp 640w,
+                 esports-matheus-bertelli-1200.webp 1200w,
+                 esports-matheus-bertelli-1600.webp 1600w"
+         sizes="(max-width: 600px) 100vw, 800px"
+         alt="Equipo de jugadores de esports compitiendo en un torneo, concentrados frente a sus pantallas en una sala oscura"
+         loading="lazy">
+</body>
+</html>
