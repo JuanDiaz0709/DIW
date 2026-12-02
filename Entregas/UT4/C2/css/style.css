@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 2rem;
+  max-width: 700px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.caja {
+  border: 2px solid #333;
+  padding: 1rem;
+  margin: 1rem 0;
+  transition: background-color 0.2s;
+}
+
+.destacado {
+  background-color: #ffeb3b;
+}
+
+.zona {
+  border: 2px dashed #0a7;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* Solo estilo: no ejecuta JavaScript */
+.zona:hover {
+  border-color: #f80;
+}
+
+/* Esta clase la aplica JavaScript con mouseover */
+.zona.resaltado {
+  background-color: #d1f7e0;
+}
+
+.nota {
+  font-size: 0.9rem;
+  color: #555;
+}

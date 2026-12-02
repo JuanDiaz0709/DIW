@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad C2 - Eventos: clic y mouseover</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>C2 · Reacciona a un clic</h1>
+  </header>
+
+  <main>
+    <button id="btn-accion">Pulsa aquí</button>
+    <p id="mensaje">Todavía no has pulsado el botón.</p>
+
+    <div id="caja" class="caja">Caja que cambia de color al pulsar el botón.</div>
+    <div id="zona-hover" class="zona">Pasa el ratón por aquí (mouseover).</div>
+
+    <p class="nota">
+      <strong>Diferencia con :hover:</strong> <code>:hover</code> solo cambia estilos
+      mientras el puntero está encima. <code>mouseover</code> es un evento de JavaScript:
+      ejecuta código y además se dispara al entrar en los elementos hijos.
+    </p>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

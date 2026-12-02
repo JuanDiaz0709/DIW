@@ -1,0 +1,18 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 2rem;
+}
+
+.tarjeta {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.destacado {
+  background-color: #ffeb3b;
+}
+
+button {
+  margin: 0.5rem 0.25rem;
+}
