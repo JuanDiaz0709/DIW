@@ -8,8 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Spectral:wght@500;700;800&display=swap" rel="stylesheet">
-    <!-- Hoja de estilos externa -->
-    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Hojas de estilo separadas por responsabilidad -->
+    <link rel="stylesheet" href="css/moodboard.css">
+    <link rel="stylesheet" href="css/estructura.css">
+    <link rel="stylesheet" href="css/componentes.css">
 </head>
 <body>
 
@@ -32,13 +34,13 @@
         <nav class="navegacion-principal" aria-label="Navegación principal">
             <ul class="lista-navegacion">
                 <li class="item-navegacion"><a href="index.html" class="enlace-navegacion enlace-activo">Inicio</a></li>
-                <li class="item-navegacion"><a href="#estadisticas" class="enlace-navegacion">Estadísticas</a></li>
-                <li class="item-navegacion"><a href="#clips" class="enlace-navegacion">Clips</a></li>
-                <li class="item-navegacion"><a href="#consejos" class="enlace-navegacion">Consejos</a></li>
+                <li class="item-navegacion"><a href="estadisticas.html" class="enlace-navegacion">Estadísticas</a></li>
+                <li class="item-navegacion"><a href="clips.html" class="enlace-navegacion">Clips</a></li>
+                <li class="item-navegacion"><a href="consejos.html" class="enlace-navegacion">Consejos</a></li>
             </ul>
         </nav>
         <section class="barra-usuario" aria-label="Notificaciones y perfil de usuario">
-            <span class="icono-notificacion" title="Notificaciones activas">🔔</span>
+            <a href="estadisticas.html" class="icono-notificacion" title="Notificaciones activas" aria-label="Ver notificaciones">🔔</a>
             <figure class="figura-avatar">
                 <img src="img/usuario.png" alt="Foto de perfil de Diego Moreno" class="avatar-circular">
             </figure>
@@ -48,18 +50,24 @@
 
     <main class="contenedor-principal">
 
-        <!-- Fotografía del hero de la página de Inicio -->
+        <!-- Fotografía del hero de la página de Inicio (imagen optimizada con srcset) -->
         <figure class="hero-fotografia">
-            <img src="img/hero-cs.jpg" alt="Jugadores de esports compitiendo en un torneo de Counter-Strike" class="imagen-hero">
-            <figcaption class="pie-hero">Fotografía principal del hero · Torneo de esports</figcaption>
+            <img class="imagen-hero"
+                 src="recursos/02-esports-equipo-yan-krukau-1200.jpg"
+                 srcset="recursos/02-esports-equipo-yan-krukau-800.jpg 800w,
+                         recursos/02-esports-equipo-yan-krukau-1200.jpg 1200w,
+                         recursos/02-esports-equipo-yan-krukau.jpg 1600w"
+                 sizes="(max-width: 700px) 100vw, 1200px"
+                 alt="Equipo de esports compitiendo en un torneo de Counter-Strike">
+            <figcaption class="pie-hero">Equipo de esports durante una competición de Counter-Strike</figcaption>
         </figure>
 
         <!-- Hero Section: Búsqueda de Steam / Match Share Code y Estado del servicio -->
-        <section class="seccion-hero" aria-labelledby="titulo-hero">
+        <div class="seccion-hero">
             <article class="hero-busqueda">
                 <h2 id="titulo-hero" class="subtitulo-seccion">Analiza tu última partida de Counter-Strike</h2>
                 <p class="texto-descripcion">Consulta métricas de combate, jugadas clave, fallos de posicionamiento y rondas destacadas.</p>
-                <form class="formulario-busqueda" action="#" method="get">
+                <form class="formulario-busqueda" action="estadisticas.html" method="get">
                     <label for="campo-codigo-partida" class="etiqueta-formulario">Steam ID o Código de Partida (CS-XXXXX...)</label>
                     <input type="text" id="campo-codigo-partida" class="campo-texto" placeholder="Ej: CSGO-abcde-12345 o SteamID64..." required>
                     <button type="submit" class="boton-primario">Analizar partida</button>
@@ -74,7 +82,7 @@
                 </div>
                 <p class="nota-estado">Tus datos de partida estarán listos al instante sin esperas prolongadas.</p>
             </article>
-        </section>
+        </div>
 
         <!-- Sección Resumen de Última Partida de CS -->
         <section id="estadisticas" class="seccion-resumen" aria-labelledby="titulo-resumen">
@@ -108,14 +116,16 @@
                 <!-- Tarjeta 2: Clip Mejor Jugada -->
                 <article id="clips" class="tarjeta-dato">
                     <header class="cabecera-tarjeta">
-                        <h3 class="titulo-tarjeta">Clip: Mejor jugada (Clutch 1v3)</h3>
+                        <h3 class="titulo-tarjeta">Clip: Ronda en Nuke (AWP + Zeus)</h3>
                     </header>
                     <figure class="contenedor-multimedia">
-                        <div class="marcador-posicion-video">
-                            <span class="texto-posicion">Área de visualización del clutch</span>
-                        </div>
+                        <video class="video-clip" controls preload="metadata" width="1920" height="1080" poster="recursos/audiovisual/poster-clip.jpg">
+                            <source src="recursos/audiovisual/clip-cs2.webm" type="video/webm">
+                            <source src="recursos/audiovisual/clip-cs2.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de vídeo HTML5.
+                        </video>
                         <figcaption class="pie-multimedia">
-                            Ronda 12 (Bomba plantada en Bombsite A) - Retake impecable con colocación de mira en punto de cabeza.
+                            Ronda competitiva en Nuke: control del sitio A con humo, incendiaria y flash; el jugador recoge un AWP y suma bajas con AWP y Zeus x27 antes del cierre de la ronda.
                         </figcaption>
                     </figure>
                 </article>
@@ -144,7 +154,7 @@
                 <p class="texto-descripcion">Análisis táctico para optimizar tu juego en la próxima partida.</p>
             </header>
 
-            <article class="articulo-consejos">
+            <div class="articulo-consejos">
                 <ol class="lista-consejos">
                     <li class="item-consejo">
                         <strong>Disciplina de mira (Crosshair Placement):</strong> Mantén la mira a la altura de la cabeza en esquinas cerradas para reducir el tiempo de reacción al mínimo.
@@ -156,36 +166,34 @@
                         <strong>Gestión de economía de rondas:</strong> Coordina compras forzadas o ecológicas con el equipo para garantizar rifles completos en rondas cruciales.
                     </li>
                 </ol>
-            </article>
+            </div>
         </section>
-
-        <!-- Ayuda y documentación (Heurística #10) -->
     </main>
 
     <!-- Footer estructurado -->
     <footer class="footer-principal">
         <section class="footer-columna">
-            <h4 class="footer-subtitulo">Zenon</h4>
+            <h3 class="footer-subtitulo">Zenon</h3>
             <p class="footer-texto">Plataforma táctica de estadísticas profesionales y análisis de partidas de Counter-Strike.</p>
         </section>
 
         <section class="footer-columna">
-            <h4 class="footer-subtitulo">Estado del servicio</h4>
+            <h3 class="footer-subtitulo">Estado del servicio</h3>
             <p class="footer-texto estado-operativo">API de demos CS: En línea y sincronizada (&lt; 2 min).</p>
         </section>
 
         <section class="footer-columna">
-            <h4 class="footer-subtitulo">Navegación</h4>
+            <h3 class="footer-subtitulo">Navegación</h3>
             <ul class="footer-enlaces">
                 <li><a href="index.html" class="footer-link">Inicio</a></li>
-                <li><a href="#estadisticas" class="footer-link">Estadísticas de combate</a></li>
-                <li><a href="#clips" class="footer-link">Clips y decisiones</a></li>
-                <li><a href="#consejos" class="footer-link">Guías tácticas CS</a></li>
+                <li><a href="estadisticas.html" class="footer-link">Estadísticas de combate</a></li>
+                <li><a href="clips.html" class="footer-link">Clips y decisiones</a></li>
+                <li><a href="consejos.html" class="footer-link">Guías tácticas CS</a></li>
             </ul>
         </section>
 
         <section class="footer-columna footer-redes">
-            <h4 class="footer-subtitulo">Síguenos</h4>
+            <h3 class="footer-subtitulo">Síguenos</h3>
             <ul class="lista-redes">
                 <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="img/icono-youtube.svg" alt="" class="icono-red"></a></li>
                 <li><a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="img/icono-x.svg" alt="" class="icono-red"></a></li>
@@ -193,6 +201,13 @@
                 <li><a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="img/icono-discord.svg" alt="" class="icono-red"></a></li>
             </ul>
             <p class="footer-texto">Comunidad Zenon · Análisis táctico de CS</p>
+        </section>
+
+        <section class="footer-columna footer-validacion">
+            <h3 class="footer-subtitulo">Calidad</h3>
+            <a href="https://validator.w3.org/nu/" target="_blank" rel="noopener noreferrer">
+                <img src="img/sello-w3c.svg" alt="Sello de conformidad W3C HTML5" class="sello-w3c">
+            </a>
         </section>
     </footer>
 

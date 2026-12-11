@@ -12,5 +12,5 @@
     <circle cx="43" cy="18" r="3.5" fill="#FFC642"/>
   </g>
   <text x="76" y="47" font-family="Spectral, Georgia, serif" font-size="38" font-weight="800" fill="#ffffff">Zen<tspan fill="#48E5C2">on</tspan></text>
-  <text x="78" y="62" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="3.2" fill="#C1D1D2">CS ANALYTICS</text>
+  <text x="78" y="62" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="3.2" fill="#C1C1D2">CS ANALYTICS</text>
 </svg>

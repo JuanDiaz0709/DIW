@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consejos - Zenon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Spectral:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/moodboard.css">
+    <link rel="stylesheet" href="css/estructura.css">
+    <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+
+    <header class="header-principal">
+        <a href="index.html" class="marca-enlace">
+            <img src="img/logo-zenon.svg" alt="Logotipo de Zenon - Análisis de Counter-Strike" class="logo-header">
+            <img src="recursos/icono-analytics-material-symbols.svg" alt="" class="icono-marca" aria-hidden="true">
+            <h1 class="marca-titulo visually-hidden">Zenon</h1>
+        </a>
+        <nav class="navegacion-principal" aria-label="Navegación principal">
+            <ul class="lista-navegacion">
+                <li class="item-navegacion"><a href="index.html" class="enlace-navegacion">Inicio</a></li>
+                <li class="item-navegacion"><a href="estadisticas.html" class="enlace-navegacion">Estadísticas</a></li>
+                <li class="item-navegacion"><a href="clips.html" class="enlace-navegacion">Clips</a></li>
+                <li class="item-navegacion"><a href="consejos.html" class="enlace-navegacion enlace-activo">Consejos</a></li>
+            </ul>
+        </nav>
+        <section class="barra-usuario" aria-label="Notificaciones y perfil de usuario">
+            <a href="estadisticas.html" class="icono-notificacion" title="Notificaciones activas" aria-label="Ver notificaciones">🔔</a>
+            <figure class="figura-avatar">
+                <img src="img/usuario.png" alt="Foto de perfil de Diego Moreno" class="avatar-circular">
+            </figure>
+            <span class="nombre-usuario">Diego Moreno</span>
+        </section>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <section class="cabecera-pagina" aria-labelledby="titulo-consejos">
+            <h2 id="titulo-consejos" class="subtitulo-seccion">Consejos para mejorar en Counter-Strike</h2>
+            <p class="texto-descripcion">Análisis táctico para optimizar tu juego en la próxima partida.</p>
+        </section>
+
+        <div class="articulo-consejos">
+            <ol class="lista-consejos">
+                <li class="item-consejo">
+                    <strong>Disciplina de mira (Crosshair Placement):</strong> Mantén la mira a la altura de la cabeza en esquinas cerradas para reducir el tiempo de reacción al mínimo.
+                </li>
+                <li class="item-consejo">
+                    <strong>Uso de utilidad antes del combate:</strong> Nunca retomes una zona descubierta sin una granada cegadora o un humo para cortar líneas de visión enemigas.
+                </li>
+                <li class="item-consejo">
+                    <strong>Gestión de economía de rondas:</strong> Coordina compras forzadas o ecológicas con el equipo para garantizar rifles completos en rondas cruciales.
+                </li>
+                <li class="item-consejo">
+                    <strong>Comunicación concisa:</strong> Comparte posición y estado del enemigo en una sola frase breve para no saturar la voz del equipo.
+                </li>
+                <li class="item-consejo">
+                    <strong>Revisión de demos:</strong> Analiza tus muertes y las rondas perdidas para detectar patrones de posicionamiento repetidos.
+                </li>
+            </ol>
+        </div>
+
+    </main>
+
+    <footer class="footer-principal">
+        <section class="footer-columna">
+            <h3 class="footer-subtitulo">Zenon</h3>
+            <p class="footer-texto">Plataforma táctica de estadísticas profesionales y análisis de partidas de Counter-Strike.</p>
+        </section>
+
+        <section class="footer-columna">
+            <h3 class="footer-subtitulo">Estado del servicio</h3>
+            <p class="footer-texto estado-operativo">API de demos CS: En línea y sincronizada (&lt; 2 min).</p>
+        </section>
+
+        <section class="footer-columna">
+            <h3 class="footer-subtitulo">Navegación</h3>
+            <ul class="footer-enlaces">
+                <li><a href="index.html" class="footer-link">Inicio</a></li>
+                <li><a href="estadisticas.html" class="footer-link">Estadísticas de combate</a></li>
+                <li><a href="clips.html" class="footer-link">Clips y decisiones</a></li>
+                <li><a href="consejos.html" class="footer-link">Guías tácticas CS</a></li>
+            </ul>
+        </section>
+
+        <section class="footer-columna footer-redes">
+            <h3 class="footer-subtitulo">Síguenos</h3>
+            <ul class="lista-redes">
+                <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="img/icono-youtube.svg" alt="" class="icono-red"></a></li>
+                <li><a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="img/icono-x.svg" alt="" class="icono-red"></a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="img/icono-instagram.svg" alt="" class="icono-red"></a></li>
+                <li><a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="img/icono-discord.svg" alt="" class="icono-red"></a></li>
+            </ul>
+            <p class="footer-texto">Comunidad Zenon · Análisis táctico de CS</p>
+        </section>
+
+        <section class="footer-columna footer-validacion">
+            <h3 class="footer-subtitulo">Calidad</h3>
+            <a href="https://validator.w3.org/nu/" target="_blank" rel="noopener noreferrer">
+                <img src="img/sello-w3c.svg" alt="Sello de conformidad W3C HTML5" class="sello-w3c">
+            </a>
+        </section>
+    </footer>
+
+</body>
+</html>

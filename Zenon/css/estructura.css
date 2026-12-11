@@ -1,0 +1,147 @@
+/* ==========================================================================
+   ZENON · ESTRUCTURA
+   Maquetación general con CSS Grid (grid-template-areas) y Flexbox.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Estructura general de la página con Grid y áreas nombradas */
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "cabecera"
+        "contenido"
+        "pie";
+}
+
+/* Cabecera en área de Grid y componentes en fila con Flexbox */
+header.header-principal {
+    grid-area: cabecera;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 85px;
+    padding: 0 40px;
+    background-color: var(--color-superficie-alta);
+    border-bottom: 2px solid var(--color-primario);
+}
+
+nav.navegacion-principal ul.lista-navegacion {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+section.barra-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+a.marca-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Contenido principal */
+main.contenedor-principal {
+    grid-area: contenido;
+    width: 100%;
+    max-width: var(--ancho-contenido);
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+
+/* Pie en área de Grid y columnas con Grid */
+footer.footer-principal {
+    grid-area: pie;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+    gap: 30px;
+    padding: 40px max(20px, calc((100% - var(--ancho-contenido)) / 2));
+    background-color: var(--color-superficie-alta);
+    border-top: 1px solid var(--color-borde);
+}
+
+/* Sección hero con rejilla de dos columnas */
+.seccion-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+/* Rejilla de tarjetas reutilizable */
+div.rejilla-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Utilidad de accesibilidad */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 900px) {
+    header.header-principal {
+        padding: 0 20px;
+    }
+
+    .seccion-hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header.header-principal {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    nav.navegacion-principal ul.lista-navegacion {
+        gap: 8px;
+    }
+
+    main.contenedor-principal {
+        padding: 20px 14px 50px;
+    }
+}

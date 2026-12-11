@@ -1,0 +1,51 @@
+/* ==========================================================================
+   ZENON · MOODBOARD
+   Colores, tipografías y variables globales del proyecto (UT3).
+   ========================================================================== */
+
+:root {
+    /* Paleta de color del moodboard */
+    --color-fondo: #333333;
+    --color-superficie: #2b2b2b;
+    --color-superficie-alta: #242424;
+    --color-superficie-baja: #1e1e1e;
+    --color-primario: #48E5C2;
+    --color-texto: #C1C1D2;
+    --color-acento: #87E708;
+    --color-aviso: #FFC642;
+    --color-borde: #444444;
+    --color-texto-tenue: #888888;
+
+    /* Tipografías */
+    --fuente-titulos: 'Spectral', Georgia, serif;
+    --fuente-texto: 'JetBrains Mono', 'Courier New', monospace;
+
+    /* Medidas comunes */
+    --ancho-contenido: 1200px;
+    --radio: 6px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    margin-top: 0;
+    color: #ffffff;
+}
+
+a {
+    color: var(--color-primario);
+}
+
+::selection {
+    background-color: var(--color-primario);
+    color: var(--color-superficie-alta);
+}
