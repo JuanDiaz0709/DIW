@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="img/logo-zenon.svg">
     <title>Zenon - Análisis y Estadísticas de Counter-Strike</title>
     <!-- Google Fonts importando Spectral y JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,7 +73,7 @@
             <article class="hero-busqueda">
                 <h2 id="titulo-hero" class="subtitulo-seccion">Analiza tu última partida de Counter-Strike</h2>
                 <p class="texto-descripcion">Consulta métricas de combate, jugadas clave, fallos de posicionamiento y rondas destacadas.</p>
-                <form class="formulario-busqueda" action="estadisticas.html" method="get" novalidate>
+                <form class="formulario-busqueda" action="estadisticas.html" method="get">
                     <label for="campo-codigo-partida" class="etiqueta-formulario">Steam ID o Código de Partida (CS-XXXXX...)</label>
                     <input type="text" id="campo-codigo-partida" name="codigo" class="campo-texto" placeholder="Ej: CSGO-abcde-12345 o SteamID64..." required aria-describedby="error-codigo-partida">
                     <p id="error-codigo-partida" class="mensaje-error-campo" role="status" aria-live="polite"></p>

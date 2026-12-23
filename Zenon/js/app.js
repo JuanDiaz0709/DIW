@@ -228,15 +228,18 @@ document.addEventListener('DOMContentLoaded', function () {
     var modalAviso = document.getElementById('modal-clip-aviso');
     var botonesVerClip = document.querySelectorAll('.boton-ver-clip');
 
+    function limpiarVideoModal() {
+        if (!modalVideo) return;
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        if (modalWebm) modalWebm.removeAttribute('src');
+        if (modalMp4) modalMp4.removeAttribute('src');
+        modalVideo.load();
+    }
+
     function cerrarModal() {
         if (!modal) return;
-        if (modalVideo) {
-            modalVideo.pause();
-            modalVideo.removeAttribute('src');
-            if (modalWebm) modalWebm.removeAttribute('src');
-            if (modalMp4) modalMp4.removeAttribute('src');
-            modalVideo.load();
-        }
+        limpiarVideoModal();
         if (modal.open) modal.close();
     }
 
@@ -292,11 +295,7 @@ document.addEventListener('DOMContentLoaded', function () {
         for (var c = 0; c < botonesCerrar.length; c++) {
             botonesCerrar[c].addEventListener('click', cerrarModal);
         }
-        modal.addEventListener('close', function () {
-            if (modalVideo) {
-                modalVideo.pause();
-            }
-        });
+        modal.addEventListener('close', limpiarVideoModal);
     }
 
 });
