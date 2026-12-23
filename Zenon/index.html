@@ -31,7 +31,12 @@
             <img src="recursos/icono-analytics-material-symbols.svg" alt="" class="icono-marca" aria-hidden="true">
             <h1 class="marca-titulo visually-hidden">Zenon</h1>
         </a>
-        <nav class="navegacion-principal" aria-label="Navegación principal">
+        <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+            <span class="linea-menu" aria-hidden="true"></span>
+            <span class="linea-menu" aria-hidden="true"></span>
+            <span class="linea-menu" aria-hidden="true"></span>
+        </button>
+        <nav id="menu-principal" class="navegacion-principal" aria-label="Navegación principal">
             <ul class="lista-navegacion">
                 <li class="item-navegacion"><a href="index.html" class="enlace-navegacion enlace-activo">Inicio</a></li>
                 <li class="item-navegacion"><a href="estadisticas.html" class="enlace-navegacion">Estadísticas</a></li>
@@ -67,9 +72,10 @@
             <article class="hero-busqueda">
                 <h2 id="titulo-hero" class="subtitulo-seccion">Analiza tu última partida de Counter-Strike</h2>
                 <p class="texto-descripcion">Consulta métricas de combate, jugadas clave, fallos de posicionamiento y rondas destacadas.</p>
-                <form class="formulario-busqueda" action="estadisticas.html" method="get">
+                <form class="formulario-busqueda" action="estadisticas.html" method="get" novalidate>
                     <label for="campo-codigo-partida" class="etiqueta-formulario">Steam ID o Código de Partida (CS-XXXXX...)</label>
-                    <input type="text" id="campo-codigo-partida" class="campo-texto" placeholder="Ej: CSGO-abcde-12345 o SteamID64..." required>
+                    <input type="text" id="campo-codigo-partida" name="codigo" class="campo-texto" placeholder="Ej: CSGO-abcde-12345 o SteamID64..." required aria-describedby="error-codigo-partida">
+                    <p id="error-codigo-partida" class="mensaje-error-campo" role="status" aria-live="polite"></p>
                     <button type="submit" class="boton-primario">Analizar partida</button>
                 </form>
             </article>
@@ -211,18 +217,6 @@
         </section>
     </footer>
 
-    <script>
-        // El icono de cargando se muestra durante 2 segundos (temporizador de precarga)
-        window.addEventListener('load', function () {
-            window.setTimeout(function () {
-                var precarga = document.getElementById('precarga');
-                if (precarga) {
-                    precarga.classList.add('precarga-oculta');
-                    window.setTimeout(function () { precarga.style.display = 'none'; }, 500);
-                }
-            }, 2000);
-        });
-    </script>
-
+    <script src="js/app.js" defer></script>
 </body>
 </html>

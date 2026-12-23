@@ -19,7 +19,12 @@
             <img src="recursos/icono-analytics-material-symbols.svg" alt="" class="icono-marca" aria-hidden="true">
             <h1 class="marca-titulo visually-hidden">Zenon</h1>
         </a>
-        <nav class="navegacion-principal" aria-label="Navegación principal">
+        <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+            <span class="linea-menu" aria-hidden="true"></span>
+            <span class="linea-menu" aria-hidden="true"></span>
+            <span class="linea-menu" aria-hidden="true"></span>
+        </button>
+        <nav id="menu-principal" class="navegacion-principal" aria-label="Navegación principal">
             <ul class="lista-navegacion">
                 <li class="item-navegacion"><a href="index.html" class="enlace-navegacion">Inicio</a></li>
                 <li class="item-navegacion"><a href="estadisticas.html" class="enlace-navegacion">Estadísticas</a></li>
@@ -40,27 +45,77 @@
 
         <section class="cabecera-pagina" aria-labelledby="titulo-clips">
             <h2 id="titulo-clips" class="subtitulo-seccion">Clips y decisiones</h2>
-            <p class="texto-descripcion">Repasa las jugadas clave de la partida y escucha el ambiente de la grabación.</p>
+            <p class="texto-descripcion">Repasa las jugadas clave de la partida y analiza las decisiones para mejorar en la próxima ronda.</p>
         </section>
 
-        <section class="rejilla-tarjetas" aria-label="Clip de la partida">
-
+        <!-- Carrusel de jugadas destacadas: mantiene el tamaño de la tarjeta de clip original -->
+        <section class="rejilla-tarjetas seccion-carrusel" aria-label="Clip de la partida">
             <article class="tarjeta-dato">
                 <header class="cabecera-tarjeta">
-                    <h3 class="titulo-tarjeta">Clip: Ronda en Nuke (AWP + Zeus)</h3>
+                    <h3 class="titulo-tarjeta">Jugadas destacadas</h3>
                 </header>
-                <figure class="contenedor-multimedia">
-                    <video class="video-clip" controls preload="metadata" width="1920" height="1080" poster="recursos/audiovisual/poster-clip.jpg">
-                        <source src="recursos/audiovisual/clip-cs2.webm" type="video/webm">
-                        <source src="recursos/audiovisual/clip-cs2.mp4" type="video/mp4">
-                        Tu navegador no soporta la reproducción de vídeo HTML5.
-                    </video>
-                    <figcaption class="pie-multimedia">
-                        Ronda competitiva en Nuke: control del sitio A con humo, incendiaria y flash; el jugador recoge un AWP y suma bajas con AWP y Zeus x27 antes del cierre de la ronda.
-                    </figcaption>
-                </figure>
-            </article>
 
+                <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Jugadas destacadas">
+                    <div class="carrusel-ventana">
+                        <div class="carrusel-pista">
+
+                            <article class="diapositiva-clip activa" data-slide>
+                                <figure class="contenedor-multimedia">
+                                    <video class="video-clip" controls preload="metadata" width="1920" height="1080" poster="recursos/audiovisual/poster-clip.jpg">
+                                        <source src="recursos/audiovisual/clip-cs2.webm" type="video/webm">
+                                        <source src="recursos/audiovisual/clip-cs2.mp4" type="video/mp4">
+                                        Tu navegador no soporta la reproducción de vídeo HTML5.
+                                    </video>
+                                    <figcaption class="pie-multimedia">
+                                        <strong>Ronda en Nuke (AWP + Zeus)</strong><br>
+                                        Ronda competitiva en Nuke: control del sitio A con humo, incendiaria y flash; el jugador recoge un AWP y suma bajas con AWP y Zeus x27 antes del cierre de la ronda.
+                                    </figcaption>
+                                </figure>
+                            </article>
+
+                            <article class="diapositiva-clip" data-slide>
+                                <figure class="contenedor-multimedia">
+                                    <video class="video-clip" controls preload="metadata" width="1280" height="720" poster="recursos/audiovisual/poster-ancient-error.jpg">
+                                        <source src="recursos/audiovisual/clip-ancient-error.webm" type="video/webm">
+                                        <source src="recursos/audiovisual/clip-ancient-error.mp4" type="video/mp4">
+                                        Tu navegador no soporta la reproducción de vídeo HTML5.
+                                    </video>
+                                    <figcaption class="pie-multimedia">
+                                        <strong>Error táctico en Ancient (sitio B)</strong><br>
+                                        Has recogido un AWP en Callejón durante el ataque al sitio B mientras el equipo colocaba el C4. El error principal está en el tiro: te has movido antes de tiempo y has fallado el disparo al no estabilizar la puntería. Después, en lugar de cubrirte y reposicionarte, has insistido en el duelo justo cuando se jugaba la planta.
+                                    </figcaption>
+                                </figure>
+                            </article>
+
+                            <article class="diapositiva-clip" data-slide>
+                                <figure class="contenedor-multimedia">
+                                    <video class="video-clip" controls preload="metadata" width="1280" height="720" poster="recursos/audiovisual/poster-ancient-buena.jpg">
+                                        <source src="recursos/audiovisual/clip-ancient-buena.webm" type="video/webm">
+                                        <source src="recursos/audiovisual/clip-ancient-buena.mp4" type="video/mp4">
+                                        Tu navegador no soporta la reproducción de vídeo HTML5.
+                                    </video>
+                                    <figcaption class="pie-multimedia">
+                                        <strong>Ejecución a B en Ancient</strong><br>
+                                        Ejecución coordinada al sitio B: entrada por Ruinas y Rampa con humo y flashes, varias bajas, colocación del C4 y defensa del post-plant con humos y molotovs.
+                                    </figcaption>
+                                </figure>
+                            </article>
+
+                        </div>
+                    </div>
+
+                    <div class="carrusel-controles">
+                        <button type="button" class="boton-carrusel" data-carrusel-prev aria-label="Clip anterior">&#10094;</button>
+                        <p class="carrusel-estado" aria-live="polite"><span data-carrusel-actual>1</span> / <span data-carrusel-total>3</span></p>
+                        <button type="button" class="boton-carrusel" data-carrusel-next aria-label="Clip siguiente">&#10095;</button>
+                    </div>
+                    <div class="carrusel-indicadores" role="group" aria-label="Indicadores de clips">
+                        <button type="button" class="indicador-carrusel activo" data-carrusel-indicador="0" aria-label="Ir al clip 1" aria-current="true"></button>
+                        <button type="button" class="indicador-carrusel" data-carrusel-indicador="1" aria-label="Ir al clip 2"></button>
+                        <button type="button" class="indicador-carrusel" data-carrusel-indicador="2" aria-label="Ir al clip 3"></button>
+                    </div>
+                </div>
+            </article>
         </section>
 
         <figure class="hero-fotografia">
@@ -70,8 +125,106 @@
             <figcaption class="pie-hero">Competición de esports · Foto: Matheus Bertelli (Pexels)</figcaption>
         </figure>
 
+        <!-- Biblioteca de clips con filtros y modal -->
+        <section class="seccion-biblioteca" aria-labelledby="titulo-biblioteca">
+            <header class="cabecera-seccion">
+                <h2 id="titulo-biblioteca" class="subtitulo-seccion">Biblioteca de clips</h2>
+                <p class="texto-descripcion">Filtra por tipo de jugada y abre cada tarjeta para ver el análisis completo.</p>
+            </header>
+
+            <div class="filtros-clips" role="group" aria-label="Filtrar clips">
+                <button type="button" class="boton-filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" class="boton-filtro" data-filtro="buena" aria-pressed="false">Buenas jugadas</button>
+                <button type="button" class="boton-filtro" data-filtro="error" aria-pressed="false">Errores tácticos</button>
+            </div>
+
+            <div class="rejilla-tarjetas rejilla-clips">
+                <article class="tarjeta-dato tarjeta-clip" data-categoria="buena">
+                    <header class="cabecera-tarjeta">
+                        <p class="etiqueta-categoria categoria-buena">Buena jugada</p>
+                        <h3 class="titulo-tarjeta">Ronda en Nuke (AWP + Zeus)</h3>
+                    </header>
+                    <img class="imagen-tarjeta" src="recursos/audiovisual/poster-clip.jpg" alt="Fotograma de la ronda en Nuke" loading="lazy">
+                    <p class="pie-multimedia">Control del sitio A con utilidad y cierre con AWP + Zeus.</p>
+                    <button type="button" class="boton-secundario boton-ver-clip"
+                        data-video-webm="recursos/audiovisual/clip-cs2.webm"
+                        data-video-mp4="recursos/audiovisual/clip-cs2.mp4"
+                        data-poster="recursos/audiovisual/poster-clip.jpg"
+                        data-titulo="Ronda en Nuke (AWP + Zeus)"
+                        data-categoria="Buena jugada"
+                        data-descripcion="Ronda competitiva en Nuke: control del sitio A con humo, incendiaria y flash; el jugador recoge un AWP y suma bajas con AWP y Zeus x27 antes del cierre de la ronda.">
+                        Ver análisis
+                    </button>
+                </article>
+
+                <article class="tarjeta-dato tarjeta-clip" data-categoria="error">
+                    <header class="cabecera-tarjeta">
+                        <p class="etiqueta-categoria categoria-error">Error táctico</p>
+                        <h3 class="titulo-tarjeta">Error táctico en Ancient (sitio B)</h3>
+                    </header>
+                    <img class="imagen-tarjeta" src="recursos/audiovisual/poster-ancient-error.jpg" alt="Fotograma del AWP recogido en Callejón durante el ataque a B en Ancient" loading="lazy">
+                    <p class="pie-multimedia">Movimiento anticipado antes de disparar y duelo mantenido sin cubrirse durante la planta.</p>
+                    <button type="button" class="boton-secundario boton-ver-clip"
+                        data-video-webm="recursos/audiovisual/clip-ancient-error.webm"
+                        data-video-mp4="recursos/audiovisual/clip-ancient-error.mp4"
+                        data-poster="recursos/audiovisual/poster-ancient-error.jpg"
+                        data-titulo="Error táctico en Ancient (sitio B)"
+                        data-categoria="Error táctico"
+                        data-descripcion="Has recogido un AWP en Callejón durante el ataque al sitio B mientras el equipo colocaba el C4. El error principal está en el tiro: te has movido antes de tiempo y has fallado el disparo al no estabilizar la puntería. Después, en lugar de cubrirte y reposicionarte, has insistido en el duelo justo cuando se jugaba la planta.">
+                        Ver análisis
+                    </button>
+                </article>
+
+                <article class="tarjeta-dato tarjeta-clip" data-categoria="buena">
+                    <header class="cabecera-tarjeta">
+                        <p class="etiqueta-categoria categoria-buena">Buena jugada</p>
+                        <h3 class="titulo-tarjeta">Ejecución a B en Ancient</h3>
+                    </header>
+                    <img class="imagen-tarjeta" src="recursos/audiovisual/poster-ancient-buena.jpg" alt="Fotograma de la colocación del C4 en el sitio B de Ancient" loading="lazy">
+                    <p class="pie-multimedia">Entrada coordinada por Ruinas y Rampa, planta en B y defensa del post-plant con utilidad.</p>
+                    <button type="button" class="boton-secundario boton-ver-clip"
+                        data-video-webm="recursos/audiovisual/clip-ancient-buena.webm"
+                        data-video-mp4="recursos/audiovisual/clip-ancient-buena.mp4"
+                        data-poster="recursos/audiovisual/poster-ancient-buena.jpg"
+                        data-titulo="Ejecución a B en Ancient"
+                        data-categoria="Buena jugada"
+                        data-descripcion="Ejecución coordinada al sitio B: entrada por Ruinas y Rampa con humo y flashes, varias bajas, colocación del C4 y defensa del post-plant con humos y molotovs.">
+                        Ver análisis
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion-nota" aria-labelledby="titulo-nota">
+            <h2 id="titulo-nota" class="subtitulo-seccion">Nota sobre el material</h2>
+            <p class="texto-descripcion">Los tres clips publicados son grabaciones propias de partidas de Counter-Strike 2 (Nuke y Ancient). Créditos completos en <a class="enlace-inline" href="recursos/creditos.md">recursos/creditos.md</a>.</p>
+        </section>
+
     </main>
 
+    <!-- Modal de clip -->
+    <dialog class="modal-clip" id="modal-clip" aria-labelledby="modal-clip-titulo">
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <div>
+                    <p class="etiqueta-categoria" id="modal-clip-categoria"></p>
+                    <h2 class="titulo-tarjeta" id="modal-clip-titulo">Clip</h2>
+                </div>
+                <button type="button" class="boton-cerrar-modal" data-modal-cerrar aria-label="Cerrar">Cerrar</button>
+            </div>
+            <div class="modal-media">
+                <video class="video-clip" id="modal-clip-video" controls preload="metadata" width="1920" height="1080" poster="recursos/audiovisual/poster-clip.jpg">
+                    <source id="modal-clip-webm" data-src="" type="video/webm">
+                    <source id="modal-clip-mp4" data-src="" type="video/mp4">
+                    Tu navegador no soporta la reproducción de vídeo HTML5.
+                </video>
+                <p class="modal-sin-video" id="modal-clip-aviso" hidden>Este clip todavía no está disponible. Se añadirá próximamente.</p>
+            </div>
+            <p class="pie-multimedia" id="modal-clip-descripcion"></p>
+        </div>
+    </dialog>
+
+    <!-- Footer estructurado -->
     <footer class="footer-principal">
         <section class="footer-columna">
             <h3 class="footer-subtitulo">Zenon</h3>
@@ -112,5 +265,6 @@
         </section>
     </footer>
 
+    <script src="js/app.js" defer></script>
 </body>
 </html>

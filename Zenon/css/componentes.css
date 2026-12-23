@@ -164,6 +164,18 @@ input.campo-texto:focus {
     border-color: var(--color-primario);
 }
 
+input.campo-texto[aria-invalid="true"] {
+    border-color: var(--color-aviso);
+    box-shadow: 0 0 0 2px rgba(255, 198, 66, 0.15);
+}
+
+.mensaje-error-campo {
+    min-height: 1.2em;
+    margin: -8px 0 12px;
+    color: var(--color-aviso);
+    font-size: 0.9rem;
+}
+
 button.boton-primario {
     background-color: var(--color-primario);
     color: var(--color-superficie-alta);
@@ -478,4 +490,303 @@ span.barra-precarga-relleno {
     img.imagen-hero {
         height: 200px;
     }
+}
+
+/* ============================================================
+   UT4 - Interactividad: menú, carrusel, filtros y modal
+   Paleta y tipografías heredadas de moodboard.css
+   ============================================================ */
+
+/* ---------- Menú hamburguesa ---------- */
+.boton-menu {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    flex: none;
+    background-color: var(--color-superficie-baja);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.boton-menu:hover,
+.boton-menu:focus-visible {
+    border-color: var(--color-primario);
+    background-color: var(--color-superficie);
+    outline: none;
+}
+.linea-menu {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primario);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.boton-menu.menu-abierto .linea-menu:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.boton-menu.menu-abierto .linea-menu:nth-child(2) {
+    opacity: 0;
+}
+.boton-menu.menu-abierto .linea-menu:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Etiquetas de categoría ---------- */
+.etiqueta-categoria {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 3px 10px;
+    font-family: var(--fuente-texto);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 3px;
+    background-color: var(--color-superficie-baja);
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto);
+}
+.categoria-buena {
+    color: var(--color-acento);
+    border-color: var(--color-acento);
+    background-color: rgba(135, 231, 8, 0.08);
+}
+.categoria-error {
+    color: var(--color-aviso);
+    border-color: var(--color-aviso);
+    background-color: rgba(255, 198, 66, 0.08);
+}
+
+/* ---------- Carrusel de clips ---------- */
+.seccion-carrusel {
+    margin-bottom: 24px;
+}
+.seccion-biblioteca,
+.seccion-nota {
+    margin-bottom: 36px;
+}
+.cabecera-seccion {
+    margin-bottom: 18px;
+}
+.carrusel {
+    background-color: var(--color-superficie-baja);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 16px;
+}
+.carrusel-ventana {
+    overflow: hidden;
+}
+.diapositiva-clip {
+    display: none;
+}
+.diapositiva-clip.activa {
+    display: block;
+}
+.diapositiva-clip .video-clip {
+    margin-bottom: 10px;
+}
+.diapositiva-clip .pie-multimedia {
+    margin-top: 10px;
+}
+.carrusel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+.boton-carrusel {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+    color: var(--color-primario);
+    font-family: var(--fuente-texto);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.boton-carrusel:hover,
+.boton-carrusel:focus-visible {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-superficie-alta);
+    outline: none;
+}
+.carrusel-estado {
+    margin: 0;
+    min-width: 64px;
+    text-align: center;
+    color: var(--color-texto);
+    font-weight: 600;
+}
+.carrusel-indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+.indicador-carrusel {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 1px solid var(--color-texto-tenue);
+    border-radius: 50%;
+    background-color: var(--color-superficie);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.indicador-carrusel:hover,
+.indicador-carrusel:focus-visible {
+    transform: scale(1.2);
+    border-color: var(--color-primario);
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+}
+.indicador-carrusel.activo {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+/* ---------- Filtros de clips ---------- */
+.filtros-clips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.boton-filtro {
+    padding: 10px 16px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.boton-filtro:hover,
+.boton-filtro:focus-visible {
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+    outline: none;
+}
+.boton-filtro.activo {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-superficie-alta);
+}
+
+/* ---------- Tarjetas de clips ---------- */
+.tarjeta-clip {
+    display: flex;
+    flex-direction: column;
+}
+.tarjeta-clip .imagen-tarjeta {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    display: block;
+}
+.tarjeta-clip .pie-multimedia {
+    margin-top: 0;
+}
+.boton-secundario {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 10px 16px;
+    border: 1px solid var(--color-primario);
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--color-primario);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.boton-secundario:hover,
+.boton-secundario:focus-visible {
+    background-color: var(--color-primario);
+    color: var(--color-superficie-alta);
+    outline: none;
+}
+.tarjeta-clip.oculta {
+    display: none;
+}
+
+/* ---------- Modal de clip ---------- */
+.modal-clip {
+    width: min(960px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    border: 1px solid var(--color-primario);
+    border-radius: var(--radio);
+    padding: 0;
+    background-color: var(--color-superficie-alta);
+    color: var(--color-texto);
+}
+.modal-clip::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+.modal-contenido {
+    padding: 22px;
+}
+.modal-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.modal-cabecera .titulo-tarjeta {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.boton-cerrar-modal {
+    padding: 8px 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.boton-cerrar-modal:hover,
+.boton-cerrar-modal:focus-visible {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-superficie-alta);
+    outline: none;
+}
+.modal-media {
+    margin-bottom: 12px;
+}
+.modal-sin-video {
+    padding: 16px;
+    border: 1px dashed var(--color-borde);
+    border-radius: 4px;
+    background-color: var(--color-superficie-baja);
+    color: var(--color-aviso);
+}
+.oculto {
+    display: none !important;
+}
+.enlace-inline {
+    color: var(--color-primario);
 }

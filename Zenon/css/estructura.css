@@ -145,3 +145,56 @@ div.rejilla-tarjetas {
         padding: 20px 14px 50px;
     }
 }
+
+
+/* ---------- UT4: header con menú hamburguesa ---------- */
+header.header-principal {
+    gap: 16px;
+    position: relative;
+}
+.header-principal .marca-enlace {
+    margin-right: auto;
+}
+.header-principal .barra-usuario {
+    order: 2;
+}
+.header-principal .boton-menu {
+    order: 3;
+}
+
+.navegacion-principal {
+    display: none;
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background-color: var(--color-superficie-baja);
+    border-bottom: 2px solid var(--color-primario);
+    padding: 16px 40px;
+    z-index: 50;
+}
+.navegacion-principal.menu-abierto {
+    display: block;
+}
+.navegacion-principal .lista-navegacion {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+.navegacion-principal a.enlace-navegacion:focus-visible,
+.boton-menu:focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .navegacion-principal {
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navegacion-principal {
+        padding: 12px 14px;
+    }
+}

@@ -18,11 +18,19 @@ Las tres fotografías originales medían 1600 px de ancho y se han redimensionad
 
 | Archivo | Origen | Licencia | Uso |
 |---|---|---|---|
-| `audiovisual/clip-cs2.webm` | Grabación propia de una partida de Counter-Strike 2 en Nuke | Material propio | `<source>` principal de `index.html` y `clips.html` |
-| `audiovisual/clip-cs2.mp4` | Grabación propia de una partida de Counter-Strike 2 en Nuke | Material propio | `<source>` alternativo de `index.html` y `clips.html` |
+| `audiovisual/clip-cs2.webm`, `audiovisual/clip-cs2.mp4` | Grabación propia de una partida de Counter-Strike 2 en Nuke | Material propio | Slide 1 y tarjeta de `clips.html` |
 | `audiovisual/poster-clip.jpg` | Fotograma del clip de CS2 en Nuke | Material propio | Póster del reproductor (1920 px) |
+| `audiovisual/clip-ancient-error.webm`, `audiovisual/clip-ancient-error.mp4` | Grabación propia de una partida de Counter-Strike 2 en Ancient (25/01/2026, ataque T al sitio B) | Material propio | Slide 2 y tarjeta de error táctico de `clips.html` |
+| `audiovisual/poster-ancient-error.jpg` | Fotograma del clip de error en Ancient | Material propio | Póster del reproductor (1280 px) |
+| `audiovisual/clip-ancient-buena.webm`, `audiovisual/clip-ancient-buena.mp4` | Grabación propia de una partida de Counter-Strike 2 en Ancient (15/01/2026, ejecución T al sitio B) | Material propio | Slide 3 y tarjeta de buena jugada de `clips.html` |
+| `audiovisual/poster-ancient-buena.jpg` | Fotograma del clip de buena jugada en Ancient | Material propio | Póster del reproductor (1280 px) |
 
-El clip dura 46 s y se ofrece en **WebM (VP9) y MP4 (H.264)** a 1080p para cubrir los dos formatos exigidos. Recoge una ronda en Nuke con control del sitio A mediante humo, incendiaria y flash, recogida de AWP y bajas con AWP y Zeus x27. El `<video>` usa `preload="metadata"` y póster para no descargar todo el archivo al abrir la página.
+El clip de Nuke dura 46 s y se ofrece en **WebM (VP9) y MP4 (H.264)** a 1080p. Los dos clips de Ancient (7,9 s y 45,5 s) se han optimizado a **720p** manteniendo audio y los mismos dos formatos para reducir el peso de la página (68 MB originales → 23 MB optimizados). Los tres `<video>` usan `preload="metadata"` y póster para no descargar todo el archivo al abrir la página.
+
+Contenido de los clips:
+- **Nuke**: ronda con control del sitio A mediante humo, incendiaria y flash, recogida de AWP y bajas con AWP y Zeus x27.
+- **Ancient (error táctico)**: AWP recogido en Callejón durante el ataque a B, tiro fallado por moverse antes de tiempo y duelo mantenido sin cubrirse durante la planta del C4.
+- **Ancient (buena jugada)**: entrada coordinada a B por Ruinas y Rampa con humo y flashes, varias bajas, colocación del C4 y defensa del post-plant con utilidad.
 
 ## Iconos
 

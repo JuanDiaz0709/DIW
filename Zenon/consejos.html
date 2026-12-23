@@ -19,7 +19,12 @@
             <img src="recursos/icono-analytics-material-symbols.svg" alt="" class="icono-marca" aria-hidden="true">
             <h1 class="marca-titulo visually-hidden">Zenon</h1>
         </a>
-        <nav class="navegacion-principal" aria-label="Navegación principal">
+        <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+            <span class="linea-menu" aria-hidden="true"></span>
+            <span class="linea-menu" aria-hidden="true"></span>
+            <span class="linea-menu" aria-hidden="true"></span>
+        </button>
+        <nav id="menu-principal" class="navegacion-principal" aria-label="Navegación principal">
             <ul class="lista-navegacion">
                 <li class="item-navegacion"><a href="index.html" class="enlace-navegacion">Inicio</a></li>
                 <li class="item-navegacion"><a href="estadisticas.html" class="enlace-navegacion">Estadísticas</a></li>
@@ -105,5 +110,6 @@
         </section>
     </footer>
 
+    <script src="js/app.js" defer></script>
 </body>
 </html>

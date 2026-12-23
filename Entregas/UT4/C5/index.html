@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad C5 - Pestañas y carrusel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Mi web</h1>
+    <button class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+    <nav id="menu" class="menu">
+      <a href="#">Inicio</a>
+      <a href="#">Servicios</a>
+      <a href="#">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bloque">
+      <h2>Pestañas</h2>
+      <div class="tabs">
+        <button class="tab-btn activo" data-tab="info">Información</button>
+        <button class="tab-btn" data-tab="opiniones">Opiniones</button>
+      </div>
+
+      <div class="tab-panel activo" id="info">
+        <h3>Información</h3>
+        <p>Este producto es una demo para practicar JavaScript y el DOM.</p>
+      </div>
+
+      <div class="tab-panel" id="opiniones">
+        <h3>Opiniones</h3>
+        <p>"Muy útil para entender eventos." — Alumno</p>
+        <p>"Sencillo y claro." — Alumna</p>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Galería de productos</h2>
+      <div class="carrusel">
+        <img id="carrusel-img" src="" alt="Imagen de galería">
+        <p id="carrusel-contador">1 / 3</p>
+        <div class="carrusel-controles">
+          <button id="btn-anterior">Anterior</button>
+          <button id="btn-siguiente">Siguiente</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
